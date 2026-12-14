@@ -154,6 +154,8 @@ def select(config, candidates, now):
     owners = {o.lower() for o in config["owners"]}
     exclude = {e.lower() for e in config.get("exclude", [])}
     sections = config["sections"]
+    if config["default_section"] not in sections:
+        raise ValueError(f"default_section {config['default_section']!r} is not in sections {sections}")
     for name, data in curated.values():
         if data["section"] not in sections:
             raise ValueError(f"{name}: section {data['section']!r} is not in sections {sections}")
@@ -184,9 +186,10 @@ def select(config, candidates, now):
         elif repo.get("fork") or not pushed or days_between(pushed, now) > NEW_DAYS:
             continue
         else:
+            # GitHub descriptions are untrusted: keep them from forming markers or HTML.
+            desc = (repo.get("description") or "").replace("<", "&lt;").replace(">", "&gt;")
             entry = Entry(repo["full_name"], repo["html_url"], config["default_section"],
-                          repo.get("description") or "", new=True, pushed=pushed,
-                          description=repo.get("description") or "")
+                          desc, new=True, pushed=pushed, description=desc)
         entry.stars_forks = repo.get("stargazers_count", 0) + repo.get("forks_count", 0)
         shown.append(entry)
     for key, (name, _) in curated.items():
@@ -235,7 +238,7 @@ def render_report(ordered, dropped, old_block, now):
     if new:
         out += ["", "### New: review the wording", ""]
         for e in new:
-            desc = f'"{e.description}"' if e.description else "has no GitHub description"
+            desc = f"`{e.description.replace(chr(96), chr(39))}`" if e.description else "has no GitHub description"
             out.append(f"- [{e.full_name}]({e.url}): {desc}")
     new_keys = {e.full_name.lower() for e in ordered}
     gone = dict(dropped)

@@ -13,6 +13,10 @@ concurrency:
 
 jobs:
   rank:
+    # The bot branch is cut from the checked-out ref and the PR targets main, so a
+    # dispatch from another branch would carry its commits into the PR and run its
+    # code with the write token.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

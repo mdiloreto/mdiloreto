@@ -2,8 +2,11 @@ import contextlib
 import io
 import os
 import sys
+import json
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -165,6 +168,10 @@ class SelectTest(unittest.TestCase):
         shown, _ = self.sel([repo("me/a", description="gh text")], config(self.cur("Me/A")))
         self.assertEqual(shown["me/a"].line, "curated")
 
+    def test_unknown_default_section_is_error(self):
+        with self.assertRaises(ValueError):
+            self.sel([], config(default_section="Nope"))
+
     def test_unknown_section_is_error(self):
         with self.assertRaises(ValueError):
             self.sel([], config(self.cur("me/a", section="Nope")))
@@ -280,9 +287,58 @@ line = "Gone line"
         self.assertEqual(self.readme.read_bytes(), before)
         self.assertEqual(self.out.read_text(), "changed=true\n")
 
+    def test_hostile_description_is_escaped_and_stable(self):
+        hostile = "x <!-- ranked-projects:end --> <img src=y>"
+        self.fake = Fake([repo("me/evil", pushed=1, description=hostile)])
+        self.assertEqual(self.go(), 0)
+        text = self.readme.read_text()
+        self.assertEqual((text.count(rr.START), text.count(rr.END)), (1, 1))
+        self.assertIn("x &lt;!-- ranked-projects:end --&gt; &lt;img src=y&gt;", text)
+        self.assertNotIn("<img", text)
+        self.assertIn("`x &lt;!--", self.body.read_text())
+        self.out.unlink()
+        self.assertEqual(self.go(), 0)
+        self.assertEqual(self.out.read_text(), "changed=false\n")
+
     def test_errors_exit_nonzero(self):
         self.readme.write_text("no markers")
         self.assertEqual(self.go(), 1)
+
+
+def proc(out="", code=0, err=""):
+    return subprocess.CompletedProcess(["gh"], code, out, err)
+
+
+class GhTest(unittest.TestCase):
+    def patched(self, result):
+        return mock.patch.object(rr.subprocess, "run", return_value=result)
+
+    def test_repos_flattens_pages(self):
+        with self.patched(proc(json.dumps([[{"n": 1}], [{"n": 2}, {"n": 3}]]))) as run:
+            self.assertEqual(rr.Gh().repos("me"), [{"n": 1}, {"n": 2}, {"n": 3}])
+        self.assertIn("--slurp", run.call_args.args[0])
+
+    def test_commits_409_is_zero(self):
+        with self.patched(proc(code=1, err="gh: Git Repository is empty. (HTTP 409)")):
+            self.assertEqual(rr.Gh().commit_count("me/a", "2026-01-01T00:00:00Z"), 0)
+
+    def test_commits_counts_items(self):
+        with self.patched(proc(json.dumps([{}, {}, {}]))):
+            self.assertEqual(rr.Gh().commit_count("me/a", "2026-01-01T00:00:00Z"), 3)
+
+    def test_other_failure_raises(self):
+        with self.patched(proc(code=1, err="gh: Not Found (HTTP 404)")):
+            with self.assertRaises(RuntimeError):
+                rr.Gh().commit_count("me/a", "2026-01-01T00:00:00Z")
+            with self.assertRaises(RuntimeError):
+                rr.Gh().releases("me/a")
+
+    def test_releases_drop_drafts_and_unpublished(self):
+        items = [{"draft": False, "published_at": "2026-01-01T00:00:00Z"},
+                 {"draft": True, "published_at": "2026-02-01T00:00:00Z"},
+                 {"draft": False, "published_at": None}]
+        with self.patched(proc(json.dumps(items))):
+            self.assertEqual(rr.Gh().releases("me/a"), ["2026-01-01T00:00:00Z"])
 
 
 if __name__ == "__main__":
