@@ -1,0 +1,81 @@
+# Curated data for the ranked project list in README.md.
+# scripts/rank_readme.py reads this file; its header explains the score.
+# A curated `line` always wins over the GitHub description.
+# Per repo: section (required), line (required), post (EN mateo.build URL),
+# post_label (default "Post"), weight (points added to the score, may be negative),
+# pin (true keeps the repo ahead of every unpinned repo).
+
+owners = ["mdiloreto", "mateo-di"]
+sections = ["Working with coding agents", "Herdr App", "Cloud and Linux"]
+# New public repos that are active and not curated land here until the owner reviews them.
+default_section = "Working with coding agents"
+
+# Public repos never to show. Uncurated forks, private and archived repos are
+# left out without being listed here.
+exclude = [
+  "mdiloreto/mdiloreto",                            # this profile repo
+  "mdiloreto/excel-graph-safe-edit",                # not picked for the profile yet
+  "mdiloreto/linux-ubuntu-install-devtools-script", # not picked for the profile yet
+]
+
+[repos."mdiloreto/gh-autoaccount"]
+section = "Working with coding agents"
+line = "Picks the right GitHub account per directory or repository owner, for terminals and local agents, without switching the global account."
+post = "https://mateo.build/en/blog/gh-autoaccount-account-routing-agents/"
+post_label = "How it works"
+
+[repos."mateo-di/herdr-spawn"]
+section = "Working with coding agents"
+line = "Launches Claude Code, Codex or OpenCode as quiet lanes, each in its own worktree, with a board that tells me which one finished."
+post = "https://mateo.build/en/blog/coordinating-coding-agents-lanes-herdr-spawn/"
+
+[repos."mateo-di/hierarchical-implementation"]
+section = "Working with coding agents"
+line = "A Claude Code skill and hook that make worker subagents write the code, while the main session briefs, reviews and integrates."
+
+[repos."mateo-di/project-manager-flow"]
+section = "Working with coding agents"
+line = "Connects a Git repository and its worktrees to a project folder: Claude Code hooks track sessions, commits and pull requests, and a spend-capped model writes the day's log entry."
+post = "https://mateo.build/en/blog/claude-session-ledger/"
+
+[repos."mdiloreto/wa-mcp-gateway"]
+section = "Working with coding agents"
+line = "Lets coding agents read and send WhatsApp messages through a small set of MCP tools, while session keys, unrestricted sending and internet access stay out of their reach."
+
+[repos."mdiloreto/whatsapp-agents"]
+section = "Working with coding agents"
+line = "A TypeScript SDK, project generator and local control center for building WhatsApp agents on top of wa-mcp-gateway."
+
+[repos."mdiloreto/billcutter"]
+section = "Working with coding agents"
+line = "Finds recurring bills you overpay and negotiates them with the provider over WhatsApp, stopping for your approval before any plan change."
+
+[repos."mdiloreto/herdr-glass"]
+section = "Herdr App"
+line = "The translucent layout I use every day: agents sorted by state, changes and pull requests beside them, and the mods behind it."
+post = "https://mateo.build/en/blog/herdr-glass-translucent-layout-coding-agents/"
+
+[repos."mdiloreto/usage-insights"]
+section = "Herdr App"
+line = "My fork of a Herdr token dashboard that adds every machine where my agents run, with a collector for Linux hosts."
+post = "https://mateo.build/en/blog/usage-insights-token-dashboard-herdr/"
+
+[repos."mdiloreto/herdr-agent-names"]
+section = "Herdr App"
+line = "Automatic tab titles and pane headers for Herdr App, on local and remote machines."
+
+[repos."mdiloreto/terraform-google-pga-private-dns-records"]
+section = "Cloud and Linux"
+line = "Terraform module for Private Google Access: private DNS records and routing to reach Google APIs from a VPC."
+
+[repos."mdiloreto/kubectl-qol-tools"]
+section = "Cloud and Linux"
+line = "Small tools for a better everyday kubectl experience."
+
+[repos."mdiloreto/hyprland-workspace-autostart"]
+section = "Cloud and Linux"
+line = "A Hyprland hook that launches your chosen apps when an empty workspace is created."
+
+[repos."mdiloreto/opencode-session-auto-title"]
+section = "Cloud and Linux"
+line = "Batch-renames OpenCode sessions with AI-generated titles."
