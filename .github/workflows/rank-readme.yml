@@ -1,0 +1,52 @@
+name: Rank README projects
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rank-readme
+  cancel-in-progress: false
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # One fixed bot branch, rebuilt from main on every run, so there is at
+      # most one open PR and a force push only ever replaces bot commits.
+      BRANCH: auto/rank-readme
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Unit tests
+        run: python3 -B -m unittest discover -s tests
+
+      - name: Re-rank README
+        id: rank
+        run: python3 -B scripts/rank_readme.py --write --body-out "$RUNNER_TEMP/pr-body.md"
+
+      # Without a README change there is nothing to review, so no branch or PR.
+      - name: Open or update the PR
+        if: steps.rank.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add README.md
+          git commit -m "docs: re-rank profile projects"
+          git push --force origin "$BRANCH"
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "docs: re-rank profile projects" --body-file "$RUNNER_TEMP/pr-body.md"
+          fi
