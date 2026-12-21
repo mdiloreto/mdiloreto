@@ -23,7 +23,15 @@ Lately most of that friction comes from working with coding agents: running seve
 - **[wa-mcp-gateway](https://github.com/mdiloreto/wa-mcp-gateway)** — Lets coding agents read and send WhatsApp messages through a small set of MCP tools, while session keys, unrestricted sending and internet access stay out of their reach.
 - **[billcutter](https://github.com/mdiloreto/billcutter)** — Finds recurring bills you overpay and negotiates them with the provider over WhatsApp, stopping for your approval before any plan change.
 - **[hierarchical-implementation](https://github.com/mateo-di/hierarchical-implementation)** — A Claude Code skill and hook that make worker subagents write the code, while the main session briefs, reviews and integrates.
+- **[herdr-prompt-improver](https://github.com/mateo-di/herdr-prompt-improver)** — Herdr App mod: rewrite a coding agent's draft into a clear English prompt before you send it. Preview first, secrets redacted locally, never auto-sent.
+- **[eduit-gke-lab-04](https://github.com/mdiloreto/eduit-gke-lab-04)**
 - **[whatsapp-agents](https://github.com/mdiloreto/whatsapp-agents)** — A TypeScript SDK, project generator and local control center for building WhatsApp agents on top of wa-mcp-gateway.
+- **[multiclouds-kubernetes-canary-deployment-example](https://github.com/mdiloreto/multiclouds-kubernetes-canary-deployment-example)**
+- **[spec-driven-framework](https://github.com/mdiloreto/spec-driven-framework)** — Portable hybrid framework for spec-driven development.
+- **[flask-app](https://github.com/mdiloreto/flask-app)**
+- **[eduit-kubernetes-canary-deployment-example](https://github.com/mdiloreto/eduit-kubernetes-canary-deployment-example)**
+- **[analyze-and-generate-images-with-Azure-AI2](https://github.com/mdiloreto/analyze-and-generate-images-with-Azure-AI2)**
+- **[chromecast-direct-cast](https://github.com/mdiloreto/chromecast-direct-cast)** — Cast authorized HLS and DASH streams directly to Chromecast
 
 ## Herdr App
 
