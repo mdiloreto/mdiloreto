@@ -9,8 +9,8 @@ Lately most of that friction comes from working with coding agents: running seve
 
 ## Highlights
 
-1. **[herdr-glass](https://github.com/mdiloreto/herdr-glass)** — The translucent layout I use every day: agents sorted by state, changes and pull requests beside them, and the mods behind it. · [Post](https://mateo.build/en/blog/herdr-glass-translucent-layout-coding-agents/)
-2. **[herdr-spawn](https://github.com/mateo-di/herdr-spawn)** — Launches Claude Code, Codex or OpenCode as quiet lanes, each in its own worktree, with a board that tells me which one finished. · [Post](https://mateo.build/en/blog/coordinating-coding-agents-lanes-herdr-spawn/)
+1. **[herdr-spawn](https://github.com/mateo-di/herdr-spawn)** — Launches Claude Code, Codex or OpenCode as quiet lanes, each in its own worktree, with a board that tells me which one finished. · [Post](https://mateo.build/en/blog/coordinating-coding-agents-lanes-herdr-spawn/)
+2. **[herdr-glass](https://github.com/mdiloreto/herdr-glass)** — The translucent layout I use every day: agents sorted by state, changes and pull requests beside them, and the mods behind it. · [Post](https://mateo.build/en/blog/herdr-glass-translucent-layout-coding-agents/)
 3. **[gh-autoaccount](https://github.com/mdiloreto/gh-autoaccount)** — Picks the right GitHub account per directory or repository owner, for terminals and local agents, without switching the global account. · [How it works](https://mateo.build/en/blog/gh-autoaccount-account-routing-agents/)
 4. **[project-manager-flow](https://github.com/mateo-di/project-manager-flow)** — Connects a Git repository and its worktrees to a project folder: Claude Code hooks track sessions, commits and pull requests, and a spend-capped model writes the day's log entry. · [Post](https://mateo.build/en/blog/claude-session-ledger/)
 5. **[usage-insights](https://github.com/mdiloreto/usage-insights)** — My fork of a Herdr token dashboard that adds every machine where my agents run, with a collector for Linux hosts. · [Post](https://mateo.build/en/blog/usage-insights-token-dashboard-herdr/)
@@ -23,7 +23,15 @@ Lately most of that friction comes from working with coding agents: running seve
 - **[wa-mcp-gateway](https://github.com/mdiloreto/wa-mcp-gateway)** — Lets coding agents read and send WhatsApp messages through a small set of MCP tools, while session keys, unrestricted sending and internet access stay out of their reach.
 - **[billcutter](https://github.com/mdiloreto/billcutter)** — Finds recurring bills you overpay and negotiates them with the provider over WhatsApp, stopping for your approval before any plan change.
 - **[hierarchical-implementation](https://github.com/mateo-di/hierarchical-implementation)** — A Claude Code skill and hook that make worker subagents write the code, while the main session briefs, reviews and integrates.
+- **[herdr-prompt-improver](https://github.com/mateo-di/herdr-prompt-improver)** — Herdr App mod: rewrite a coding agent's draft into a clear English prompt before you send it. Preview first, secrets redacted locally, never auto-sent.
+- **[eduit-gke-lab-04](https://github.com/mdiloreto/eduit-gke-lab-04)**
 - **[whatsapp-agents](https://github.com/mdiloreto/whatsapp-agents)** — A TypeScript SDK, project generator and local control center for building WhatsApp agents on top of wa-mcp-gateway.
+- **[analyze-and-generate-images-with-Azure-AI2](https://github.com/mdiloreto/analyze-and-generate-images-with-Azure-AI2)**
+- **[spec-driven-framework](https://github.com/mdiloreto/spec-driven-framework)** — Portable hybrid framework for spec-driven development.
+- **[multiclouds-kubernetes-canary-deployment-example](https://github.com/mdiloreto/multiclouds-kubernetes-canary-deployment-example)**
+- **[flask-app](https://github.com/mdiloreto/flask-app)**
+- **[eduit-kubernetes-canary-deployment-example](https://github.com/mdiloreto/eduit-kubernetes-canary-deployment-example)**
+- **[chromecast-direct-cast](https://github.com/mdiloreto/chromecast-direct-cast)** — Cast authorized HLS and DASH streams directly to Chromecast
 
 ## Herdr App
 
